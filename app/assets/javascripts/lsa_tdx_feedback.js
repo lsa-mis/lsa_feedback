@@ -1,9 +1,21 @@
 /**
  * LsaTdxFeedback JavaScript - Self-contained feedback modal functionality
  * Turbo Drive compatible
+ *
+ * Turbo Drive re-evaluates <script> tags in the <body> on every visit. Guard
+ * against that so we keep a single singleton and a single set of document-level
+ * listeners; otherwise each navigation stacks another turbo:load handler and
+ * form submits create duplicate TDX tickets.
  */
 (function() {
   'use strict';
+
+  // Script re-executed after a Turbo body swap: reuse the existing instance and
+  // re-bind to the new modal/form DOM. Do not register more document listeners.
+  if (window.LsaTdxFeedback && typeof window.LsaTdxFeedback.init === 'function') {
+    window.LsaTdxFeedback.init();
+    return;
+  }
 
   var LsaTdxFeedback = {
     initialized: false,

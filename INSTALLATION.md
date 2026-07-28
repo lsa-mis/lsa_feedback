@@ -106,21 +106,24 @@ Add the feedback modal to your application layout:
   <head>
     <!-- Your existing head content -->
     <%= lsa_tdx_feedback_css %>
+    <%= lsa_tdx_feedback_js %>
   </head>
 
   <body>
     <!-- Your existing body content -->
 
-    <!-- Add the feedback modal -->
+    <!-- Add the feedback modal (must stay in the body) -->
     <%= lsa_tdx_feedback_modal %>
-
-    <!-- Add the JavaScript before closing body tag -->
-    <%= lsa_tdx_feedback_js %>
   </body>
 </html>
 ```
 
-Or use the all-in-one helper:
+**Turbo Drive tip:** prefer loading the JS from `<head>` (as above). Body
+scripts are re-evaluated on every Turbo visit; 2.0.2 guards against that, but
+head placement still avoids redundant `init` work. Putting
+`<%= lsa_tdx_feedback_js %>` before `</body>` remains supported.
+
+Or use the all-in-one helper (assets + modal; modal still belongs in the body):
 
 ```erb
 <!-- app/views/layouts/application.html.erb -->

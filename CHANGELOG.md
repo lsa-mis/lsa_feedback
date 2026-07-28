@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.2] - 2026-07-28
+
+### Fixed
+- **Duplicate TDX tickets under Turbo Drive**: the feedback JS lives in the
+  layout `<body>`, and Turbo Drive re-evaluates body `<script>` tags on every
+  visit. Each re-evaluation created a new `LsaTdxFeedback` object and stacked
+  another `turbo:load` listener, so one form submit fired multiple `fetch`
+  POSTs and created multiple tickets. The script now reuses
+  `window.LsaTdxFeedback` when already present (re-`init` only) and registers
+  document-level listeners once.
+
 ## [2.0.1] - 2026-07-21
 
 ### Fixed
